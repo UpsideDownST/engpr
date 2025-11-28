@@ -1,0 +1,17 @@
+name: "Securing Workflows"
+description: "Runs StepSecurity and Canary Tokens"
+author: "Your Name"
+
+runs:
+  using: "composite"
+  steps:
+  # Write if condition here to use Custom properties or topics
+    - name: Harden the runner (Audit all outbound calls)
+      # if: ${{ github.event.repository.custom_properties.myProperty == 'true' }}
+      uses: step-security/harden-runner@95d9a5deda9de15063e7595e9719c11c38c90ae2 #testing a broken step action
+      with:
+        egress-policy: audit
+        allowed-endpoints: >
+          api.github.com:443
+          github.com:443
+      continue-on-error: true
